@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/fastfood_db?sslMode=DISABLED
+    username: root
+    password: ""
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  messages:
+    basename: messages
+    encoding: UTF-8
+
+  jackson:
+    find-and-add-modules: true
+
+app:
+  jwt:
+    secret: MiClaveSecretaSuperSeguraParaJWT2024FastFoodAppConMasDe256Bits!!
+    expiration: 86400000
+
+logging:
+  level:
+    com.fastfood: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.mysql: DEBUG
